@@ -1,0 +1,21 @@
+# Smithery deployment config for globalrules-mcp
+# https://smithery.ai — EVM_PRIVATE_KEY はオプション(無料ツールは鍵なしで動作)
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      evmPrivateKey:
+        type: string
+        description: >-
+          OPTIONAL. Private key (0x...) of a dedicated wallet holding a few USD of
+          USDC on Base mainnet, used to auto-pay $0.01-0.25 per call via x402 for the
+          paid tools. Leave empty to use the free tools only (list_countries,
+          get_country_overview). Use a fresh throwaway wallet, never your main one.
+    required: []
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["index.mjs"],
+      env: config.evmPrivateKey ? { EVM_PRIVATE_KEY: config.evmPrivateKey } : {}
+    })
