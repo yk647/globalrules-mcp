@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.yk647/globalrules",
-  "description": "Verified country facts (VAT, holidays, visas; 114 countries). Free + paid (x402 USDC) tools.",
+  "description": "Country facts with sources and dates: VAT, holidays, visas, 195 countries. Free + paid x402 tools.",
   "repository": {
     "url": "https://github.com/yk647/globalrules-mcp",
     "source": "github"
   },
-  "version": "1.1.2",
+  "version": "1.1.3",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "globalrules-mcp",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "transport": {
         "type": "stdio"
       },

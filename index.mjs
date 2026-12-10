@@ -37,7 +37,7 @@ if (hasValidKey) {
   console.error("[globalrules-mcp] EVM_PRIVATE_KEY の形式が不正です(0x + 64 hex)。無料ツールのみ有効化して起動します。");
 }
 
-const free = axios.create({ timeout: 30_000, headers: { "User-Agent": "globalrules-mcp/1.1.0" } });
+const free = axios.create({ timeout: 30_000, headers: { "User-Agent": "globalrules-mcp/1.1.3" } });
 
 const SETUP_TEXT =
   "Paid tools are not configured yet (this tool costs a few cents per call, paid automatically in USDC on Base via x402).\n" +
@@ -83,13 +83,13 @@ async function freeGet(url) {
   }
 }
 
-const server = new McpServer({ name: "globalrules", version: "1.1.0" });
+const server = new McpServer({ name: "globalrules", version: "1.1.3" });
 
 // ---- 無料ツール(鍵なしで動く) ------------------------------------------------
 
 server.tool(
   "list_countries",
-  "FREE. List all countries covered by GlobalRules (120+ countries, ~55 verified topics each: VAT, public holidays, tipping, visas, minimum wage...). No wallet or payment needed.",
+  "FREE. List all countries covered by GlobalRules (195 countries, 50+ verified topics each: VAT, public holidays, tipping, visas, minimum wage...). No wallet or payment needed.",
   {},
   async () => {
     const r = await freeGet(`${SITE}/index.md`);
@@ -118,7 +118,7 @@ server.tool(
 
 server.tool(
   "get_country_facts",
-  "All ~55 verified facts for one country as structured JSON with source URLs and verification dates: VAT/GST, government-verified 2026-2027 public holidays, tipping, plugs, visas, minimum wage, business etiquette and more. $0.03 per call via x402 (USDC on Base, automatic).",
+  "All 50+ verified facts for one country as structured JSON with source URLs and verification dates: VAT/GST, public holidays, tipping, plugs, visas, minimum wage, business etiquette and more. $0.03 per call via x402 (USDC on Base, automatic).",
   { code: z.string().length(2).describe("ISO 3166-1 alpha-2 country code, e.g. JP, US, DE") },
   async ({ code }) => paidGet(`/api/v1/country/${encodeURIComponent(code.toUpperCase())}`)
 );
@@ -136,14 +136,14 @@ server.tool(
 
 server.tool(
   "compare_countries",
-  "One fact across ALL covered countries in a single call (e.g. VAT rates worldwide, minimum wages worldwide). The bulk alternative to 120+ single calls. $0.02 per call via x402.",
+  "One fact across ALL covered countries in a single call (e.g. VAT rates worldwide, minimum wages worldwide). The bulk alternative to ~195 single calls. $0.02 per call via x402.",
   { field: z.string().min(2).describe("Field to compare, e.g. vat, minimum_wage, digital_nomad_visa") },
   async ({ field }) => paidGet(`/api/v1/compare/${encodeURIComponent(field)}`)
 );
 
 server.tool(
   "get_full_dataset",
-  "The complete GlobalRules dataset: 120+ countries x ~55 verified topics with sources and verification dates. For caching/analysis. $0.25 per call via x402.",
+  "The complete GlobalRules dataset: 195 countries x 50+ verified topics with sources and verification dates. For caching/analysis. $0.25 per call via x402.",
   {},
   async () => paidGet("/api/v1/all")
 );
